@@ -2,18 +2,24 @@
 Build node and edge lists for the 11th Legislative Yuan bill co-sponsorship network.
 Source: Legislative Yuan API v2 (https://v2.ly.govapi.tw)
 
-Usage:  python3 build_ly_network.py
-Output: nodes.csv, edges.csv, bills_raw.json (in the current folder)
+Usage:  python scripts/build_ly_network.py
+Output: data/processed/nodes.csv, data/processed/edges.csv, data/raw/bills_raw.json
 Only uses the Python standard library. Takes ~20-40 min for all bills (it is polite to the API).
 Re-running resumes from bills_raw.json, so you can stop and restart safely.
 """
 import csv, json, os, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from itertools import combinations
+from pathlib import Path
 
 BASE = "https://v2.ly.govapi.tw"
 TERM = 11
-CACHE = "bills_raw.json"
+ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "data" / "raw"
+PROCESSED_DIR = ROOT / "data" / "processed"
+RAW_DIR.mkdir(parents=True, exist_ok=True)
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+CACHE = RAW_DIR / "bills_raw.json"
 # Party caucuses can be listed as proposers; they are organisations, not legislators.
 CAUCUSES = {"台灣民眾黨立法院黨團", "中國國民黨立法院黨團", "民主進步黨立法院黨團"}
 # The 8 standing committees; special ones (程序/紀律/修憲/經費稽核) are not a legislator's "home" committee.
@@ -130,7 +136,7 @@ def main():
             weights[(a, c)] += 1
 
     names = sorted(set(n_bills) | set(legs))
-    with open("nodes.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with open(PROCESSED_DIR / "nodes.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["Id", "Label", "party", "party_membership", "seat_type", "district", "committee",
                     "all_committees", "gender", "start_date", "end_date", "n_bills"])
@@ -140,7 +146,7 @@ def main():
                         a.get("district", ""), a.get("committee", ""), a.get("all_committees", ""),
                         a.get("gender", ""), a.get("start_date", ""), a.get("end_date", ""), n_bills.get(nm, 0)])
 
-    with open("edges.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with open(PROCESSED_DIR / "edges.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["Source", "Target", "Type", "Weight"])
         for (a, c), wt in sorted(weights.items()):

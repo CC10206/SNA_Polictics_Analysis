@@ -1,0 +1,108 @@
+
+=== FULL network (weight >= 1) ===
+nodes=123  edges=4467  density=0.5954
+
+Top 10 by degree (unweighted, # distinct co-sponsors):
+  陳玉珍          degree=109  weighted_degree=27642  party=中國國民黨
+  林思銘          degree=106  weighted_degree=32501  party=中國國民黨
+  王美惠          degree=105  weighted_degree=38661  party=民主進步黨
+  林德福          degree=104  weighted_degree=28530  party=中國國民黨
+  陳昭姿          degree=104  weighted_degree= 1933  party=台灣民眾黨
+  陳雪生          degree=104  weighted_degree=33013  party=中國國民黨
+  伍麗華Saidhai‧Tahovecahe degree=103  weighted_degree=23042  party=民主進步黨
+  邱鎮軍          degree=103  weighted_degree=43773  party=中國國民黨
+  楊瓊瓔          degree=101  weighted_degree=31147  party=中國國民黨
+  王世堅          degree= 99  weighted_degree=13202  party=民主進步黨
+
+Top 10 by betweenness centrality:
+  陳昭姿          betweenness=0.0207  seat_type=party-list party=台灣民眾黨 committee=社會福利及衛生環境委員會
+  陳玉珍          betweenness=0.0154  seat_type=district   party=中國國民黨 committee=財政委員會
+  林德福          betweenness=0.0143  seat_type=district   party=中國國民黨 committee=財政委員會
+  林思銘          betweenness=0.0138  seat_type=district   party=中國國民黨 committee=財政委員會
+  陳雪生          betweenness=0.0136  seat_type=district   party=中國國民黨 committee=交通委員會
+  邱鎮軍          betweenness=0.0135  seat_type=district   party=中國國民黨 committee=社會福利及衛生環境委員會
+  王美惠          betweenness=0.0130  seat_type=district   party=民主進步黨 committee=內政委員會
+  伍麗華Saidhai‧Tahovecahe betweenness=0.0128  seat_type=district   party=民主進步黨 committee=教育及文化委員會
+  楊瓊瓔          betweenness=0.0124  seat_type=district   party=中國國民黨 committee=經濟委員會
+  高金素梅         betweenness=0.0116  seat_type=district   party=中國國民黨 committee=內政委員會
+
+Avg betweenness by party:
+  中國國民黨      avg_betweenness=0.0037  n=54
+  台灣民眾黨      avg_betweenness=0.0033  n=16
+  民主進步黨      avg_betweenness=0.0028  n=53
+
+Avg betweenness by seat_type:
+  district   avg_betweenness=0.0035  n=79
+  party-list avg_betweenness=0.0028  n=44
+
+Avg betweenness by committee:
+  財政委員會        avg_betweenness=0.0065  n=14
+  社會福利及衛生環境委員會 avg_betweenness=0.0060  n=16
+  經濟委員會        avg_betweenness=0.0037  n=15
+  內政委員會        avg_betweenness=0.0030  n=15
+  教育及文化委員會     avg_betweenness=0.0025  n=17
+  交通委員會        avg_betweenness=0.0022  n=17
+  司法及法制委員會     avg_betweenness=0.0015  n=11
+  外交及國防委員會     avg_betweenness=0.0010  n=16
+  (none)       avg_betweenness=0.0000  n=2
+
+Louvain communities: 4
+  community 0: {'中國國民黨': 54, '台灣民眾黨': 12}
+  community 1: {'民主進步黨': 52}
+  community 2: {'民主進步黨': 1}
+  community 3: {'台灣民眾黨': 4}
+
+=== THRESHOLDED network (weight >= 5) ===
+nodes=123  edges=3348  density=0.4462
+
+Top 10 by degree (unweighted, # distinct co-sponsors):
+  盧縣一          degree= 79  weighted_degree=37395  party=中國國民黨
+  陳雪生          degree= 75  weighted_degree=32958  party=中國國民黨
+  張嘉郡          degree= 73  weighted_degree=15710  party=中國國民黨
+  伍麗華Saidhai‧Tahovecahe degree= 72  weighted_degree=22987  party=民主進步黨
+  張啓楷          degree= 69  weighted_degree= 3815  party=台灣民眾黨
+  林倩綺          degree= 68  weighted_degree=41778  party=中國國民黨
+  洪孟楷          degree= 67  weighted_degree=37081  party=中國國民黨
+  羅廷瑋          degree= 67  weighted_degree=35776  party=中國國民黨
+  羅智強          degree= 67  weighted_degree=35705  party=中國國民黨
+  翁曉玲          degree= 67  weighted_degree=37284  party=中國國民黨
+
+Top 10 by betweenness centrality:
+  伍麗華Saidhai‧Tahovecahe betweenness=0.0875  seat_type=district   party=民主進步黨 committee=教育及文化委員會
+  盧縣一          betweenness=0.0757  seat_type=district   party=中國國民黨 committee=社會福利及衛生環境委員會
+  張嘉郡          betweenness=0.0539  seat_type=party-list party=中國國民黨 committee=經濟委員會
+  陳雪生          betweenness=0.0488  seat_type=district   party=中國國民黨 committee=交通委員會
+  王正旭          betweenness=0.0487  seat_type=party-list party=民主進步黨 committee=社會福利及衛生環境委員會
+  黃珊珊          betweenness=0.0485  seat_type=party-list party=台灣民眾黨 committee=財政委員會
+  張啓楷          betweenness=0.0258  seat_type=party-list party=台灣民眾黨 committee=經濟委員會
+  王美惠          betweenness=0.0190  seat_type=district   party=民主進步黨 committee=內政委員會
+  陳昭姿          betweenness=0.0168  seat_type=party-list party=台灣民眾黨 committee=社會福利及衛生環境委員會
+  林國成          betweenness=0.0116  seat_type=party-list party=台灣民眾黨 committee=交通委員會
+
+Avg betweenness by party:
+  台灣民眾黨      avg_betweenness=0.0071  n=16
+  中國國民黨      avg_betweenness=0.0052  n=54
+  民主進步黨      avg_betweenness=0.0048  n=53
+
+Avg betweenness by seat_type:
+  district   avg_betweenness=0.0048  n=79
+  party-list avg_betweenness=0.0060  n=44
+
+Avg betweenness by committee:
+  社會福利及衛生環境委員會 avg_betweenness=0.0113  n=16
+  經濟委員會        avg_betweenness=0.0076  n=15
+  教育及文化委員會     avg_betweenness=0.0064  n=17
+  財政委員會        avg_betweenness=0.0052  n=14
+  交通委員會        avg_betweenness=0.0050  n=17
+  內政委員會        avg_betweenness=0.0029  n=15
+  司法及法制委員會     avg_betweenness=0.0025  n=11
+  外交及國防委員會     avg_betweenness=0.0009  n=16
+  (none)       avg_betweenness=0.0002  n=2
+
+Louvain communities: 6
+  community 0: {'台灣民眾黨': 4}
+  community 1: {'中國國民黨': 1}
+  community 2: {'中國國民黨': 1}
+  community 3: {'民主進步黨': 1}
+  community 4: {'民主進步黨': 52}
+  community 5: {'中國國民黨': 52, '台灣民眾黨': 12}
