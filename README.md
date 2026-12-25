@@ -7,7 +7,7 @@
 ```
 data/
   raw/         API 原始回應快取（bills_raw.json），不經手動修改，重跑 scripts/build_ly_network.py 會自動續抓
-  processed/   清理後的 nodes.csv / edges.csv，供後續分析與未來 Neo4j 匯入使用
+  processed/   清理後的 nodes.csv / edges.csv
 scripts/
   build_ly_network.py   從立法院 API 抓法案，產生 data/processed/{nodes,edges}.csv
   describe_data.py      期末報告第 II 章與第 V 章的描述統計（法案數、黨團提案、權重分布、資料清理項目），輸出 outputs/data_summary.txt
