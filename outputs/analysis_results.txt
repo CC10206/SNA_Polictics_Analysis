@@ -51,6 +51,10 @@ Louvain communities: 4
   community 1: {'民主進步黨': 52}
   community 2: {'民主進步黨': 1}
   community 3: {'台灣民眾黨': 4}
+Modularity Q (weighted): 0.480
+
+E-I index by party (weighted): -0.969
+KMT-DPP ties: 751
 
 === THRESHOLDED network (weight >= 5) ===
 nodes=123  edges=3348  density=0.4462
@@ -106,3 +110,7 @@ Louvain communities: 6
   community 3: {'民主進步黨': 1}
   community 4: {'民主進步黨': 52}
   community 5: {'中國國民黨': 52, '台灣民眾黨': 12}
+Modularity Q (weighted): 0.481
+
+E-I index by party (weighted): -0.972
+KMT-DPP ties: 74

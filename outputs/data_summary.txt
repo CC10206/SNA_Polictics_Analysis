@@ -1,0 +1,28 @@
+=== Bills (Data Sources and Scope) ===
+bills: 7446
+bills per session: 1: 1692, 2: 1060, 3: 1348, 4: 1247, 5: 1781, 6: 318
+proposer occurrences: 19280   co-signatory occurrences: 111976
+names listed per bill: mean 17.6, median 18, max 55
+
+caucus-initiated bills: 448 (with any co-signatory: 0)
+  台灣民眾黨立法院黨團: 379
+  中國國民黨立法院黨團: 36
+  民主進步黨立法院黨團: 33
+TPP caucus bills: 379 -> 310 list >= 2 legislators (ties among TPP only: True), 69 list 0-1 legislators (no ties)
+
+non-caucus bills listing < 15 legislators: 187 (of which < 2: 76)
+
+=== Legislators (Nodes and Data Cleaning) ===
+legislators: 123
+party (caucus): 中國國民黨 54, 民主進步黨 53, 台灣民眾黨 16
+seat type: district 79, party-list 44
+left office during the term: 10   entered during the term: 10
+legislators listed on <= 2 bills: 游錫堃 (0), 江啟臣 (2), 韓國瑜 (2)
+served on more than one standing committee: 25
+no committee data: 李貞秀, 游錫堃
+
+=== Edges (Definition of Nodes, Edges, and Weights) ===
+edges: 4467   density: 0.595
+weight: min 1, Q1 4, median 171, mean 268.2, max 1496
+within-party edges: 2820   cross-party edges: 1647 (36.9% of edges, 1.5% of total weight)
+weight >= 5: 3348 edges (74.9%), of which cross-party: 644

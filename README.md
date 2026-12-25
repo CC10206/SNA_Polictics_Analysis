@@ -10,20 +10,35 @@ data/
   processed/   清理後的 nodes.csv / edges.csv，供後續分析與未來 Neo4j 匯入使用
 scripts/
   build_ly_network.py   從立法院 API 抓法案，產生 data/processed/{nodes,edges}.csv
-  analyze_network.py    算 density、degree/betweenness centrality、Louvain community
-  build_twomode.py      產生立委-議案兩模式示意圖（outputs/twomode_network.png）
+  describe_data.py      期末報告第 II 章與第 V 章的描述統計（法案數、黨團提案、權重分布、資料清理項目），輸出 outputs/data_summary.txt
+  analyze_network.py    算 density、degree/betweenness centrality、各組平均（Table 4-1）、Louvain community、modularity Q、E-I index
+  plot_network.py       期末報告 Figure 2-1～2-3（權重分布、全網絡、門檻網絡），另輸出 Gephi 用的 network_full.gexf
+  build_twomode.py      產生立委-議案兩模式示意圖（outputs/twomode_network.png，Stage 3 使用）
 outputs/       分析結果與圖表（可重現，重跑對應 script 即可覆蓋）
 docs/          各階段報告、研究問題說明文件
-neo4j/         長期專案的 graph 資料庫匯入腳本與 schema（規劃中，見 neo4j/README.md）
 ```
 
 ## 執行順序
 
 ```
-python scripts/build_ly_network.py      # 只有要重新抓資料才需要跑，很慢(20-40 分)
-python scripts/analyze_network.py       # 讀 data/processed/*.csv，輸出統計數字
-python scripts/build_twomode.py         # 讀 data/raw + data/processed，輸出示意圖
+pip install -r requirements.txt
+
+python scripts/build_ly_network.py                                  # 只有要重新抓資料才需要跑，很慢(20-40 分)
+python scripts/describe_data.py                                     # 描述統計 -> outputs/data_summary.txt
+python scripts/analyze_network.py                                   # 中心性、各組平均、Louvain -> outputs/analysis_results.txt
+python scripts/plot_network.py --en                                 # Figure 2-1～2-3（英文標籤，與期末報告一致；不加 --en 為中文標籤）
+python scripts/build_twomode.py                                     # 兩模式示意圖（Stage 3）
 ```
+
+報告中的數字與產生它的程式：
+
+| 報告位置 | 程式 | 輸出 |
+|---|---|---|
+| 第 II 章：資料範圍、黨團提案、權重分布、資料清理、資料品質 | describe_data.py | outputs/data_summary.txt |
+| 第 II 章：Figure 2-1～2-3 | plot_network.py --en | outputs/fig_*.png |
+| 第 IV 章：社群、橋樑委員、Table 4-1 | analyze_network.py | outputs/analysis_results.txt |
+| 第 V 章：民眾黨黨團提案拆解（379 / 310 / 69） | describe_data.py | outputs/data_summary.txt |
+| Stage 3：E-I index、modularity Q、KMT–DPP ties | analyze_network.py | outputs/analysis_results.txt |
 
 ## 資料定義（Stage 2）
 

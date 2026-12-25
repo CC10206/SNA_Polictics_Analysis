@@ -2,11 +2,15 @@
 Main network analysis for the 11th Legislative Yuan co-sponsorship network.
 Reads nodes.csv / edges.csv (built by build_ly_network.py) and computes the
 metrics required for Stage 3: node/edge counts, density, degree centrality,
-betweenness centrality, and community detection (compared against party).
+betweenness centrality, and community detection (compared against party),
+plus the party-mixing measures cited in Stage 3: modularity Q of the Louvain
+partition, the weighted E-I index by party, and the number of KMT-DPP ties.
 
-Usage: python scripts/analyze_network.py
+Usage: python scripts/analyze_network.py   (prints the results and saves them to outputs/analysis_results.txt)
 """
+import contextlib
 import csv
+import io
 import sys
 from pathlib import Path
 
@@ -16,6 +20,7 @@ import community as community_louvain  # python-louvain
 sys.stdout.reconfigure(encoding="utf-8")
 
 PROCESSED_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+OUTPUTS_DIR = Path(__file__).resolve().parent.parent / "outputs"
 
 
 def load_graph(weight_threshold=1):
@@ -86,13 +91,27 @@ def report(G, label):
         crosstab[c][party] += 1
     for c, counts in sorted(crosstab.items()):
         print(f"  community {c}: {counts}")
+    q = community_louvain.modularity(partition, G, weight="weight")
+    print(f"Modularity Q (weighted): {q:.3f}")
+
+    # party mixing: weighted E-I index = (external - internal) / (external + internal)
+    ext = sum(d["weight"] for a, b, d in G.edges(data=True) if G.nodes[a]["party"] != G.nodes[b]["party"])
+    inn = sum(d["weight"] for a, b, d in G.edges(data=True) if G.nodes[a]["party"] == G.nodes[b]["party"])
+    kmt_dpp = sum(1 for a, b in G.edges() if {G.nodes[a]["party"], G.nodes[b]["party"]} == {"中國國民黨", "民主進步黨"})
+    print(f"\nE-I index by party (weighted): {(ext - inn) / (ext + inn):.3f}")
+    print(f"KMT-DPP ties: {kmt_dpp}")
 
     return {"betw": betw, "deg": deg, "partition": partition}
 
 
 if __name__ == "__main__":
-    G_full = load_graph(weight_threshold=1)
-    report(G_full, "FULL network (weight >= 1)")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        G_full = load_graph(weight_threshold=1)
+        report(G_full, "FULL network (weight >= 1)")
 
-    G_thresh = load_graph(weight_threshold=5)
-    report(G_thresh, "THRESHOLDED network (weight >= 5)")
+        G_thresh = load_graph(weight_threshold=5)
+        report(G_thresh, "THRESHOLDED network (weight >= 5)")
+    print(buf.getvalue(), end="")
+    OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+    (OUTPUTS_DIR / "analysis_results.txt").write_text(buf.getvalue(), encoding="utf-8")
